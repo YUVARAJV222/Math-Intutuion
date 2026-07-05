@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why, Not What — see the math move</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="chalk-dust" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wordmark">
+    <span class="wordmark-strike">this is this way</span>
+    <span class="wordmark-arrow">→</span>
+    <span class="wordmark-main">why this is this way</span>
+  </div>
+  <p class="tagline">Type any equation. Watch it stop being a thing you memorized.</p>
+</header>
+
+<main>
+
+  <!-- HERO: the signature interactive demo -->
+  <section class="hero" id="hero-demo">
+    <div class="hero-visual">
+      <svg id="unit-circle-svg" viewBox="0 0 440 440" role="img" aria-label="Interactive unit circle showing why the derivative of sine is cosine">
+        <!-- populated / animated by app.js -->
+      </svg>
+      <div class="hero-controls">
+        <label for="angle-slider" class="mono-label">θ = <span id="angle-readout">45°</span></label>
+        <input type="range" id="angle-slider" min="0" max="360" value="45" step="1">
+      </div>
+    </div>
+    <div class="hero-copy">
+      <p class="eyebrow">01 — The example everyone memorizes</p>
+      <h1>d/dx sin(x) = cos(x)</h1>
+      <p class="hero-explainer">
+        Drag θ. The dot spins around the unit circle at a constant rate.
+        Its <em>height</em> is sin(θ) — watch the teal trace on the right build the sine wave.
+        Its <em>vertical speed</em> — how fast that height is changing at this exact instant —
+        is drawn as the gold arrow. That speed arrow is always exactly as long as cos(θ).
+      </p>
+      <p class="hero-punch">The derivative isn't a rule to recall. It's the speedometer reading of a point going in a circle.</p>
+    </div>
+  </section>
+
+  <!-- SEARCH: ask about anything -->
+  <section class="ask" id="ask-section">
+    <p class="eyebrow">02 — Ask about your equation</p>
+    <form id="ask-form" autocomplete="off">
+      <input
+        type="text"
+        id="ask-input"
+        placeholder="e.g. F = ma, quadratic formula, e^(iπ) = -1, why integrals give area..."
+        maxlength="200"
+      >
+      <button type="submit" id="ask-submit">Show me why</button>
+    </form>
+    <div class="chip-row" id="example-chips">
+      <button class="chip" data-q="quadratic formula">quadratic formula</button>
+      <button class="chip" data-q="F = ma">F = ma</button>
+      <button class="chip" data-q="why does integration give area under a curve">integral = area?</button>
+      <button class="chip" data-q="e^(i*pi) = -1">e^(iπ) = -1</button>
+      <button class="chip" data-q="pythagorean theorem">Pythagorean theorem</button>
+      <button class="chip" data-q="what does a rotation matrix do">rotation matrix</button>
+      <button class="chip" data-q="probability of rolling a sum of 7 with two dice">probability of rolling 7</button>
+    </div>
+
+    <div id="result-area" aria-live="polite"></div>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="history" id="history-section">
+    <p class="eyebrow">03 — Recently uncovered</p>
+    <div class="history-list" id="history-list">
+      <p class="empty-note">Nothing explored yet — ask about an equation above and it'll show up here.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Backend: FastAPI + SQLite (cache &amp; history) · Reasoning: Gemini API · Frontend: this page.</p>
+</footer>
+
+<script>
+  // Point this at your running backend. Defaults to local dev server.
+  window.API_BASE = window.API_BASE || "http://localhost:8000";
+</script>
+<script src="app.js"></script>
+</body>
+</html>
